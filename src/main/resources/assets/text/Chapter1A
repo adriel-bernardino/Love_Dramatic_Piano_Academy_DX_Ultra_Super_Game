@@ -1,0 +1,65 @@
+SCENE: CHAPTER_1A_PSALM
+
+CHARACTERS:
+  ID 0: [Narration]
+  ID 1: Kepler
+  ID 2: Psalm
+  ID 3: Roni
+
+EVENTS:
+[001] [BG: blackScreen.png]
+[002] [CHECKPOINT] [EVENT_TYPE: rhythm_start] [BG: textures/Rhythmbgs/rhythmSolopng.png] [AUDIO: music/becauseIntro.MP3]
+  Narration: Kepler places the sheet music on the rack, aligns his fingers over the keys, and begins playing the opening arpeggios.
+
+[003] [CHECKPOINT] [EVENT_TYPE: post_rhythm] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png] [AUDIO: music/mainTheme3.mp3]
+  Narration: A shadow shifts against the window frame. Framed in the moonlight stands a girl in dark clothes, silver chains hanging loosely off her frame.
+
+[004] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png]
+  Narration: Kepler cuts the chord short, his hands hovering over the keys.
+
+[005] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png]
+  Psalm: Why did you stop?
+
+[006] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png]
+  Kepler: (A punk- She’s a punk!)
+
+[007] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png]
+  Psalm: …
+
+[008] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png]
+  Kepler: (She’s walking closer…)
+
+[009] [BG: textures/VNbgs/playerPsalmWide.png]
+  Narration: She steps quietly across the room, leaving a noticeable draft in her wake.
+
+[010] [BG: textures/VNbgs/playerPsalmWide.png]
+  Narration: She sits down on the edge of the piano stool beside him, closes her eyes, and begins singing acapella without warning.
+
+[011] [BG: textures/VNbgs/playerPsalmWide.png]
+  Psalm: Because the world is round, it turns me on~ | Psalm: Because the world is round~
+
+[012] [CHECKPOINT] [EVENT_TYPE: rhythm_start] [BG: textures/Rhythmbgs/rhythmPsalm.png] [AUDIO: music/becauseWithRoni.MP3]
+  Narration: Kepler turns back to the keyboard, pressing down on the keys to match her pitch and provide the accompaniment. | Psalm: … | Psalm: Because the sky is blue, it makes me cry~ | Psalm: Because the sky is blue~
+
+[013] [CHECKPOINT] [EVENT_TYPE: post_rhythm] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm2.png] [AUDIO: music/mainTheme2.mp3]
+  Narration: The last note dies out in the room.
+
+[014] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm2.png]
+  Narration: Psalm lowers her head slightly, staring ahead.
+
+[015] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm2.png]
+  Psalm: I’m Psalm
+
+[016] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm2.png]
+  Kepler: Kepler…
+
+[017] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png] [SPRITE_2: textures/Sprites/Roni/roni1.png]
+  Narration: The overhead fluorescent lights flicker, then hum brightly to life.
+
+[018] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png] [SPRITE_2: textures/Sprites/Roni/roni1.png]
+  Narration: The heavy wooden door swings open with a loud thud against the wall.
+
+[019] [CHECKPOINT] [EVENT_TYPE: route_end] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Psalm/psalm1.png] [SPRITE_2: textures/Sprites/Roni/roni1.png]
+  Roni: Sorry I’m late.
+
+[020] [BG: blackScreen.png]

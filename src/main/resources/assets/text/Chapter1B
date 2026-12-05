@@ -1,0 +1,190 @@
+SCENE: CHAPTER_1B_RONI
+
+CHARACTERS:
+  ID 0: [Narration]
+  ID 1: Kepler
+  ID 3: Roni
+
+EVENTS:
+[001] [BG: blackScreen.png]
+[002] [CHECKPOINT] [BG: textures/VNbgs/dialogueBG.png] [AUDIO: music/mainTheme2.mp3]
+  Narration: Kepler lets the sheet music drop back onto the pile.
+
+[003] [BG: textures/VNbgs/dialogueBG.png]
+  Narration: He sits back on the bench, rests his hands in his lap, and waits quietly in the dark.
+
+[004] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Narration: The overhead fluorescent lights snap on.
+
+[005] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Narration: The door swings open immediately after.
+
+[006] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Narration: Roni stands in the doorway, clutching a paper grocery bag under her arm.
+
+[007] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Roni: Sorry I’m late. I had to get a couple of things.
+
+[008] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Kepler: Hmmm… what are those?
+
+[009] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Narration: She walks over, sets the bag on top of the piano casing, and pulls items out one by one onto the wood.
+
+[010] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Roni: Oh just some candles, some incense, a sprig of sage. You know? the usual stuff you need for a séance.
+
+[011] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Kepler: séance?
+
+[012] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Narration: Roni holds up the bundle of sage, inspecting it.
+
+[013] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Roni: It’s the proper term for when people try to talk to ghosts. Don’t you know the Exorcist?
+
+[014] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Kepler: How do you spell that?
+
+[015] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Roni: s-e-a-n-c-e
+
+[016] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni2.png]
+  Kepler: Really? I thought it’d be more like e-x-o-r-c-i-s-t
+
+[017] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni3.png]
+  Narration: Roni freezes mid-motion and stares at him flatly.
+
+[018] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni3.png]
+  Roni: …
+
+[019] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni3.png]
+  Roni: How do you spell imbecile?
+
+[020] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni3.png]
+  Kepler: i-m-b-e-c-i-l-e
+
+[021] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni3.png]
+  Narration: Roni points a stick of unlit incense directly at his nose.
+
+[022] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni3.png]
+  Roni: No, u (you)
+
+[023] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Narration: She drops to her knees beside the piano, arranging the candles and sage in a precise ring on the floorboards.
+
+[024] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Roni: There we go, we’re all set.
+
+[025] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Kepler: Was this really necessary?
+
+[026] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Roni: Of course, if we do end up summoning a ghost, it’s best we set the right atmosphere. Of course, the piano is the thing that really matters.
+
+[027] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Kepler: Where’d you even hear about this?
+
+[028] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Narration: Roni stands up, wipes her hands on her skirt, and leans casually against the piano casing.
+
+[029] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Roni: It’s one of the seven mysteries of our school. On the night of a blood moon, if you play the piano, on the third floor of the second building, a ghost will appear.
+
+[030] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Kepler: Man, the guy who started that rumor must have been really bored
+
+[031] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Roni: Come on, have a little whimsy. You know what I heard?
+
+[032] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Kepler: What?
+
+[033] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Narration: Roni leans down, lowering her voice slightly.
+
+[034] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Roni: Apparently, the ghost that appears is a very fashionable young girl. With long dark hair, a choker, and a silver cross pendant hanging from her neck.
+
+[035] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Narration: Kepler stares down at the floor, adjusting his posture.
+
+[036] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Kepler: Wait a minute, that sounds a lot like-
+
+[037] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Narration: Roni knocks twice on the wooden side of the piano.
+
+[038] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Roni: That’s right, the young ghost girl is alt.
+
+[039] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Narration: Kepler turns his head toward her, expression entirely unreadable.
+
+[040] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Kepler: So you’re telling me, goth girls and punk girls actually existed?
+
+[041] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Roni: That’s right, and we have the ghost of one, haunting the very walls of this practice room.
+
+[042] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni4.png]
+  Kepler: …
+
+[043] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Narration: Roni slides onto the bench next to him, forcing him over to make space.
+
+[044] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Roni: Go on, play something!
+
+[045] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Narration: They sit side by side on the narrow wooden bench.
+
+[046] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Roni: What’s a piece you think a ghost will like?
+
+[047] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Narration: Kepler pulls a sheet of classical music from the stack and places it flat on the desk.
+
+[048] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/Roni/roni1.png]
+  Kepler: Hmmm… How about this one?
+
+[049] [CHECKPOINT] [EVENT_TYPE: rhythm_start] [BG: textures/Rhythmbgs/rhythmRoni.png] [AUDIO: music/Mozart.MP3]
+  Narration: Kepler sets his fingers on the keys and launches into a brisk, upbeat tempo, playing Leck mich im arsch by Wolfgang Amadeus Mozart.
+
+[050] [BG: textures/Rhythmbgs/rhythmRoni.png]
+  Narration: The sharp, classical melody fills the quiet room. He continues playing without breaking pace as she listens.
+
+[051] [BG: textures/Rhythmbgs/rhythmRoni.png]
+  Roni: mmmm I like this song, what’s it called?
+
+[052] [BG: textures/Rhythmbgs/rhythmRoni.png]
+  Kepler: It’s by Mozart, it’s called Lick Me in the A**
+
+[053] [BG: textures/Rhythmbgs/rhythmRoni.png]
+  Narration: Roni snaps her head around to look at him, then lets out a loud laugh.
+
+[054] [BG: textures/Rhythmbgs/rhythmRoni.png]
+  Roni: EWW grosss haha
+
+[055] [BG: textures/VNbgs/playerRoniWide.png]
+  Narration: She jumps up from the bench, steps into the open space in front of the piano, and starts doing a ridiculous, rhythmically off-beat dance.
+
+[056] [BG: textures/VNbgs/playerRoniWide.png]
+  Narration: Kepler lets out a small, brief snort, his eyes remaining on the keys.
+
+[057] [BG: textures/VNbgs/playerRoniWide.png]
+  Kepler: pfft haha, what are you doing?
+
+[058] [BG: textures/VNbgs/playerRoniWide.png]
+  Roni: It’s a summoning ritual!
+
+[059] [BG: textures/VNbgs/playerRoniWide.png]
+  Kepler: That’s stupid-
+
+[060] [CHECKPOINT] [EVENT_TYPE: post_rhythm] [BG: textures/VNbgs/playerRoniWide.png] [AUDIO: music/mainTheme1.mp3]
+  Narration: The piano keys suddenly depress on their own, continuing the melody without his hands touching them.
+
+[061] [CHECKPOINT] [EVENT_TYPE: route_end] [BG: textures/VNbgs/playerRoniWide.png]
+  Narration: Kepler freezes, pulling his fingers back in surprise. He looks at the moving keys, then lets out a brief laugh, stands up, and joins Roni’s absurd ritual dance in the middle of the brightly lit room.
+
+[062] [BG: blackScreen.png]

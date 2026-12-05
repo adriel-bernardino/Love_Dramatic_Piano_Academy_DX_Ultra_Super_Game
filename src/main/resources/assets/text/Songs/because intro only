@@ -1,0 +1,41 @@
+# ===================================================================
+# SONG BEATMAP: Because (The Beatles) - Demo Chapter 1
+# FORMAT: TIMESTAMP_SEC | HAND | NOTE | MAPPED_KEY | VISUAL_CUE
+# ===================================================================
+
+[METADATA]
+TITLE=Because
+ARTIST=The Beatles
+AUDIO=becauseIntro.MP3
+BPM=70
+
+[BEATMAP]
+# --- Part 1: Intro & Verse (Measures 1-4) ---
+00.00 | LH | C#2 | A | EVENT:BASS_HELD
+00.36 | RH | G#3 | S | NOTE_SPAWN
+00.71 | RH | C#4 | D | NOTE_SPAWN
+01.07 | RH | E4  | F | NOTE_SPAWN
+01.43 | RH | G#4 | G | NOTE_SPAWN
+01.79 | RH | C#4 | D | NOTE_SPAWN
+02.14 | Both| C#3,G#3 | S,K | DIALOGUE:Kepler starts playing the intro.
+02.86 | LH | A1  | Z | EVENT:BASS_HELD
+03.21 | RH | A3  | S | NOTE_SPAWN
+03.57 | RH | C#4 | D | NOTE_SPAWN
+03.93 | RH | E4  | F | NOTE_SPAWN
+04.29 | RH | A4  | H | NOTE_SPAWN
+04.64 | RH | C#4 | D | NOTE_SPAWN
+05.00 | Both| A2,A3  | S,J | NOTE_SPAWN
+05.71 | LH | D2  | X | EVENT:BASS_HELD
+06.07 | RH | F#3 | S | NOTE_SPAWN
+06.43 | RH | A3  | D | NOTE_SPAWN
+06.79 | RH | D4  | F | NOTE_SPAWN
+07.14 | RH | F#4 | G | NOTE_SPAWN
+07.50 | RH | D4  | F | NOTE_SPAWN
+07.86 | Both| D3,A3  | D,J | NOTE_SPAWN
+08.57 | LH | D#2 | C | EVENT:BASS_HELD
+08.93 | RH | F#3 | S | NOTE_SPAWN
+09.29 | RH | G#3 | D | NOTE_SPAWN
+09.64 | RH | B#3 | F | NOTE_SPAWN
+10.00 | RH | D#4 | G | NOTE_SPAWN
+10.36 | RH | B#3 | F | NOTE_SPAWN
+10.71 | Both| D#3,G#3| F,K | EVENT:SECTION_1_END

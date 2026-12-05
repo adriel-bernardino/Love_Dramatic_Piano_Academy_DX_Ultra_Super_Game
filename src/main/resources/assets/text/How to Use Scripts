@@ -1,0 +1,71 @@
+========================================================================
+VISUAL NOVEL / RHYTHM GAME SCRIPT ENGINE SPECIFICATION
+========================================================================
+
+1. OVERVIEW
+This JSON schema defines dialogue events, scene switching, visual assets
+(backgrounds, character overlay sprites), audio triggers, and rhythm game
+minigame transition states.
+
+------------------------------------------------------------------------
+2. JSON ROOT PROPERTIES
+------------------------------------------------------------------------
+- "scene_name" (String):
+    Identifier for the active script module.
+- "characters" (Object):
+    Dictionary mapping Speaker IDs to character display metadata.
+    - Key 0: Narrator / Environmental narration (Name string is empty "").
+    - Key 1: Kepler Telescope (Protagonist)
+    - Key 2: Psalm
+    - Key 3: Roni
+- "events" (Array of Objects):
+    Sequential list of frame-by-frame script actions triggered as the player
+    advances text.
+- "choices" (Array of Objects, Optional):
+    Presents branching path choices when present at the end of a scene.
+
+------------------------------------------------------------------------
+3. EVENT OBJECT PROPERTIES
+------------------------------------------------------------------------
+Each object inside "events" represents one dialogue frame or state change:
+
+- "checkpoint" (Boolean):
+    - true: Marks critical game loop states (Start of scene, branching routes,
+      rhythm game start/end transitions, or autosave points).
+    - false: Standard dialogue / narrative continuation.
+
+- "speaker_id" (Integer):
+    Refers to the ID key in "characters" (0 = Narrator, 1 = Kepler, 2 = Psalm, 3 = Roni).
+
+- "text" (String):
+    Text content to render inside the visual novel Dialogue Box.
+
+- "bg" (String):
+    File path to the background texture to load.
+    - Standard dialogue views use: "textures/VNbgs/dialogueBG.png"
+    - Wide narrative / cinematic shots use: "textures/VNbgs/playerSoloWide.png",
+      "textures/VNbgs/playerPsalmWide.png", or "textures/VNbgs/playerRoniWide.png"
+    - Rhythm minigame scenes use: "textures/Rhythmbgs/..."
+
+- "sprite1" / "sprite2" (String):
+    Paths to character overlay sprites active during standard dialogue views.
+    - If empty (""), hide the sprite layer (used for cinematic wide shots or solo narration).
+    - If two character sprites exist simultaneously (e.g., Psalm & Roni in dialogueBG),
+      populate both "sprite1" and "sprite2".
+
+- "audio" (String, Optional):
+    File path to launch background music or vocal sound clips. Leave empty ("") if no new
+    audio stream needs to be triggered.
+
+- "event_type" (String, Optional):
+    Special engine tags used to switch game modes:
+    - "rhythm_start": Switches game mode from Visual Novel to Rhythm Minigame.
+    - "post_rhythm": Returns game mode from Rhythm Minigame back to Visual Novel mode.
+    - "route_end": Signals the conclusion of the chapter branch.
+
+------------------------------------------------------------------------
+4. CHOICE OBJECT PROPERTIES
+------------------------------------------------------------------------
+- "option" (Integer): Choice number index.
+- "text" (String): Text displayed on the UI choice button.
+- "next_scene" (String): The target JSON file to load when the option is selected.

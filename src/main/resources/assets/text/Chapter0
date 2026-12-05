@@ -1,0 +1,24 @@
+SCENE: INTRO
+
+CHARACTERS:
+  ID 0: [Narration]
+  ID 1: Kepler
+
+EVENTS:
+[001] [BG: blackScreen.png]
+[002] [CHECKPOINT] [BG: textures/VNbgs/playerSoloWide.png] [AUDIO: music/mainTheme1.mp3]
+  Narration: The third-floor practice room is dim, illuminated only by a pale patch of moonlight on the wooden floorboards.
+
+[003] [BG: textures/VNbgs/playerSoloWide.png]
+  Narration: Kepler sits idle on the bench, resting his hands on the frame of the upright piano.
+
+[004] [BG: textures/VNbgs/playerSoloWide.png]
+  Narration: He flips through a scattered pile of sheet music on the lid, stopping when a worn score catches his eye: Because by The Beatles.
+
+[005] [BG: VNbgs/playerSoloWide.png]
+  System: (Click Next)
+
+
+CHOICES:
+  [01] [CHECKPOINT] Option 1: "Play \"Because\""
+  [02] [CHECKPOINT] Option 2: "Keep Waiting Silently"
