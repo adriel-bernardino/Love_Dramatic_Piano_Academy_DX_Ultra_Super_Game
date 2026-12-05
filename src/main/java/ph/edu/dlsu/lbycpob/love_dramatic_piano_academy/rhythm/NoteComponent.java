@@ -42,12 +42,12 @@ public class NoteComponent {
         noteLaneMapping.put(List.of("D4"), 2);
         noteLaneMapping.put(List.of("D#4", "Eb4"), 3);
         noteLaneMapping.put(List.of("E4"), 4);
-        noteLaneMapping.put(List.of("E5"), 5);
+        noteLaneMapping.put(List.of("F4", "E5"), 5);
         noteLaneMapping.put(List.of("F#3", "F#4", "Gb3", "Gb4"), 6);
-        noteLaneMapping.put(List.of("G4"), 7);
+        noteLaneMapping.put(List.of("G3", "G4"), 7);
         noteLaneMapping.put(List.of("G#3", "G#4", "Ab3", "Ab4"), 8);
         noteLaneMapping.put(List.of("A3", "A4"), 9);
-        noteLaneMapping.put(List.of("A#4", "Bb4"), 10);
+        noteLaneMapping.put(List.of("A#3", "Bb3", "A#4", "Bb4"), 10);
         noteLaneMapping.put(List.of("B3", "B4"), 11);
         noteLaneMapping.put(List.of("C5"), 12);
         noteLaneMapping.put(List.of("C#5", "Db5"), 13);

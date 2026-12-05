@@ -196,6 +196,58 @@ public class GlobalAudioManager implements AudioService {
         settingsManager.saveSettings(musicVolume, sfxVolume);
     }
 
+    // ------------------------------------------------------------------
+    // Rhythm-game sync support
+    // ------------------------------------------------------------------
+    // Understand: playMusic() starts a track "whenever the media is ready", so the rhythm engine cannot
+    // know when sound actually begins. These methods split loading from starting, and expose the real
+    // playback position, so the beatmap clock can follow the audio instead of guessing.
+
+    // Understand: Stops whatever is playing and loads the track PAUSED at 0:00 (no looping), ready to start instantly
+    public void prepareTrack(String trackName) {
+        stopMusic();
+        try {
+            String path = "/assets/music/" + trackName;
+            URL resource = getClass().getResource(path);
+            if (resource == null) {
+                System.err.println("Audio Error: Track not found at " + path);
+                return;
+            }
+            Media media = new Media(resource.toExternalForm());
+            mediaPlayer = new MediaPlayer(media);
+            mediaPlayer.setRate(currentSpeed);
+            mediaPlayer.setVolume(musicVolume);
+            mediaPlayer.setCycleCount(1);
+            currentTrackName = trackName;
+            isPaused = false;
+            System.out.println("Prepared track (not playing yet): " + trackName);
+        } catch (Exception e) {
+            System.err.println("Audio Error: Failed to prepare track " + trackName + " - " + e.getMessage());
+        }
+    }
+
+    // Understand: Begins playback of the track loaded by prepareTrack()
+    public void startPreparedTrack() {
+        if (mediaPlayer != null) {
+            mediaPlayer.play();
+        }
+    }
+
+    // Understand: True only while the media engine reports that sound is actually being played
+    public boolean isMusicPlaying() {
+        return mediaPlayer != null && mediaPlayer.getStatus() == MediaPlayer.Status.PLAYING;
+    }
+
+    // Understand: True when a track was prepared but the media engine failed to load it
+    public boolean hasMusicFailed() {
+        return mediaPlayer == null || mediaPlayer.getStatus() == MediaPlayer.Status.HALTED
+                || mediaPlayer.getStatus() == MediaPlayer.Status.DISPOSED;
+    }
+
+    public double getPlaybackSpeed() {
+        return currentSpeed;
+    }
+
     // Understand: Crucial for Rhythm Game note-fall sync and timing verification
     public double getCurrentTimestampSeconds() {
         if (mediaPlayer != null) {

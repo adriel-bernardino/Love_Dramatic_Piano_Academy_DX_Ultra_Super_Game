@@ -39,8 +39,29 @@ public class RhythmState {
     private final List<NoteComponent> noteComponents = new ArrayList<>();
     private  List<BeatMapParser.NoteData> beatmapNotes;
     private AnimationTimer noteMovement;
-    private long startTime;
+    private SongClock songClock;
+    private double finalTimestamp;
     private int nextBeatmapIndex = 0;
+
+    // Understand: per-run stats, reported to the story afterwards through RhythmResults
+    private int hitCount;
+    private int missCount;
+    private int totalNoteCount;
+    private int peakNotesOnScreen;
+    private long hitCheckNanos;
+    private long hitCheckCalls;
+    private long missScanNanos;
+    private long missScanFrames;
+    private boolean runFinished;
+
+    // Understand: Immortal mode (toggled from the main menu) lets Maestro's Gauntlet be played to the very end:
+    // misses are still counted and shown, but they no longer cost lives, so the song never ends in a game over.
+    private static boolean immortalMode = false;
+    private boolean immortalRun = false;
+    private Text immortalLabel;
+
+    public static void setImmortalMode(boolean enabled) { immortalMode = enabled; }
+    public static boolean isImmortalMode() { return immortalMode; }
 
     private static final int MAX_LIVES = 10;
     private int lives = MAX_LIVES;
@@ -55,7 +76,10 @@ public class RhythmState {
         pianoKeyOverlay = new PianoKeyOverlay();
     }
     public void start(List<String> dialogueLines, int resumeLineIndex, String songTrack) {
-        FXGL.spawn("background", new SpawnData(0, 0).put("imageName", "Rhythmbgs/rhythmPsalm.png"));
+        boolean isRushE = songTrack.toLowerCase().contains("rush e");
+        immortalRun = immortalMode && isRushE;   // Decision: only the Gauntlet (Rush E) is affected
+        FXGL.spawn("background", new SpawnData(0, 0).put("imageName",
+                isRushE ? "Rhythmbgs/rhythmSolo.png" : "Rhythmbgs/rhythmPsalm.png"));
         pianoKeyOverlay.activate();
         double targetY = NoteComponent.targetY;
         targetLine = new Line(FXGL.getAppWidth() * 0.515, targetY, FXGL.getAppWidth() * 0.925, targetY);
@@ -66,10 +90,14 @@ public class RhythmState {
         lives = MAX_LIVES;
         clearLifeDisplay();
         createLifeDisplay();
+        showImmortalLabel();
         keyboardMapping = new KeyboardMapping();
         beatMapParser = new BeatMapParser();
         String songTitleText;
-        if (songTrack.contains("Intro")) {
+        if (isRushE) {
+            beatMapParser.loadBeatMap("beatmap_rush_e");
+            songTitleText = "Rush E by Sheet Music Boss";
+        } else if (songTrack.contains("Intro")) {
             beatMapParser.loadBeatMap("beatmap_part1");
             songTitleText = "Because by The Beatles";
         } else {
@@ -84,7 +112,39 @@ public class RhythmState {
         }
         showSongTitle(songTitleText);
         nextBeatmapIndex = 0;
+        resetRunStats();
+        // Understand: a chapter may already have started this song when its [AUDIO] tag was processed, which is
+        // what used to put the audio seconds ahead of the beatmap. Always silence it and load the track paused:
+        // the song and the map are started together, from 0:00, by the SongClock after the countdown.
+        audioManager.prepareTrack(songTrack);
         startCountdown(songTrack);
+    }
+
+    private void resetRunStats() {
+        hitCount = 0;
+        missCount = 0;
+        peakNotesOnScreen = 0;
+        hitCheckNanos = 0;
+        hitCheckCalls = 0;
+        missScanNanos = 0;
+        missScanFrames = 0;
+        runFinished = false;
+        totalNoteCount = 0;
+        for (BeatMapParser.NoteData data : beatmapNotes) {
+            totalNoteCount += data.getNotes().size();
+        }
+        finalTimestamp = beatmapNotes.get(beatmapNotes.size() - 1).getTimestamp();
+    }
+
+    // Understand: lets SongClock drive and read the one shared MediaPlayer without knowing about JavaFX
+    private SongClock.AudioSource audioSource() {
+        return new SongClock.AudioSource() {
+            @Override public void start() { audioManager.startPreparedTrack(); }
+            @Override public boolean isPlaying() { return audioManager.isMusicPlaying(); }
+            @Override public boolean hasFailed() { return audioManager.hasMusicFailed(); }
+            @Override public double positionSeconds() { return audioManager.getCurrentTimestampSeconds(); }
+            @Override public double playbackRate() { return audioManager.getPlaybackSpeed(); }
+        };
     }
     private void startCountdown(String songTrack) {
         FXGL.getGameTimer().runOnceAfter(() -> {
@@ -149,13 +209,15 @@ public class RhythmState {
             }, Duration.seconds(2));
         }
     private void startRhythmGame(String songTrack) {
-        audioManager.playMusic(songTrack);
-        startTime = System.nanoTime();
+        // Understand: if the first note is earlier than its fall time, give the notes a head start by delaying the
+        // song, so even a note at 0:00 still falls the full distance. Maps like Rush E need no lead-in (0).
+        double leadIn = Math.max(0, NoteComponent.defaultTravelTime - beatmapNotes.get(0).getTimestamp());
+        songClock = new SongClock(audioSource());
+        songClock.begin(leadIn);   // starts the audio at song-time 0 and follows it from then on
         noteMovement = new AnimationTimer() {
             @Override
             public void handle(long now) {
                 double currentTime = getCurrentTime();
-                double finalTimestamp = beatmapNotes.get(beatmapNotes.size() - 1).getTimestamp();
                 if (currentTime >= finalTimestamp + 1.0) {
                     finishDummyRhythm();
                     return;
@@ -164,25 +226,29 @@ public class RhythmState {
                 if (key != null) {
                     checkKeyPress(key);
                 }
-                if (nextBeatmapIndex < beatmapNotes.size()) {
+                // Understand: "while", not "if": after a frame hitch every note that is due spawns now, in order
+                while (nextBeatmapIndex < beatmapNotes.size()) {
                     BeatMapParser.NoteData data = beatmapNotes.get(nextBeatmapIndex);
                     double travelTime = getTravelTime();
                     double spawnTime = data.getTimestamp() - travelTime;
-                    if (currentTime >= spawnTime) {
-                        List<String> notes = data.getNotes();
-                        for (int i = 0; i < notes.size(); i++) {
-                            String note = notes.get(i);
-                            double noteTimestamp = data.getTimestamp();
-                            if (data.getType() == BeatMapParser.NoteType.OCTAVE || data.getType() == BeatMapParser.NoteType.ARPEGGIO) {
-                                noteTimestamp += i * NoteComponent.specialNoteInterval;
-                            }
-                            NoteComponent noteComponent = new NoteComponent(noteTimestamp, note, travelTime);
-                            noteComponents.add(noteComponent);
-                            FXGL.addUINode(noteComponent.getVisualNote());
-                        }
-                        nextBeatmapIndex++;
+                    if (currentTime < spawnTime) {
+                        break;
                     }
+                    List<String> notes = data.getNotes();
+                    for (int i = 0; i < notes.size(); i++) {
+                        String note = notes.get(i);
+                        double noteTimestamp = data.getTimestamp();
+                        if (data.getType() == BeatMapParser.NoteType.OCTAVE || data.getType() == BeatMapParser.NoteType.ARPEGGIO) {
+                            noteTimestamp += i * NoteComponent.specialNoteInterval;
+                        }
+                        NoteComponent noteComponent = new NoteComponent(noteTimestamp, note, travelTime);
+                        noteComponents.add(noteComponent);
+                        FXGL.addUINode(noteComponent.getVisualNote());
+                    }
+                    nextBeatmapIndex++;
                 }
+                peakNotesOnScreen = Math.max(peakNotesOnScreen, noteComponents.size());
+                long scanStart = System.nanoTime();
                 Iterator<NoteComponent> iterator = noteComponents.iterator();
                 while (iterator.hasNext()) {
                     NoteComponent note = iterator.next();
@@ -198,6 +264,7 @@ public class RhythmState {
                         System.out.println("MISS: " + note.getNote());
                         showFeedback("MISS!", Color.RED
                         );
+                        missCount++;
                         loseLife();
                         FXGL.removeUINode(note.getVisualNote());
                         iterator.remove();
@@ -207,6 +274,8 @@ public class RhythmState {
                         }
                     }
                 }
+                missScanNanos += System.nanoTime() - scanStart;
+                missScanFrames++;
             }
         };
         noteMovement.start();
@@ -252,8 +321,9 @@ public class RhythmState {
         double progress = getSongProgress();
         return NoteComponent.defaultTravelTime + (NoteComponent.minTravelTime - NoteComponent.defaultTravelTime) * progress;
     }
+    // Understand: song time now comes from the audio itself (see SongClock), not from a timer started at a guess
     private double getCurrentTime(){
-        return (System.nanoTime()-startTime)/1_000_000_000.0;
+        return songClock == null ? 0.0 : songClock.now();
     }
     private void clearNotes() {
         for (NoteComponent note : noteComponents) {
@@ -262,6 +332,7 @@ public class RhythmState {
         noteComponents.clear();
     }
     private void finishDummyRhythm() {
+        publishResults();
         if (noteMovement != null) {
             noteMovement.stop();
             noteMovement = null;
@@ -287,9 +358,42 @@ public class RhythmState {
             songTitleBackground = null;
         }
         clearLifeDisplay();
+        removeImmortalLabel();
         sceneManager.switchToVisualNovelAtLine(storedResumeLine);
     }
+    private void publishResults() {
+        if (runFinished || beatmapNotes == null || beatmapNotes.isEmpty()) {
+            return;
+        }
+        runFinished = true;
+        RhythmResults.publish(new RhythmResults(
+                lives > 0, immortalRun, hitCount, missCount, totalNoteCount, Math.max(lives, 0), MAX_LIVES, peakNotesOnScreen,
+                hitCheckCalls == 0 ? 0 : hitCheckNanos / 1000.0 / hitCheckCalls,
+                missScanFrames == 0 ? 0 : missScanNanos / 1000.0 / missScanFrames));
+    }
+
+    private void showImmortalLabel() {
+        removeImmortalLabel();
+        if (!immortalRun) return;
+        immortalLabel = new Text("IMMORTAL MODE");
+        immortalLabel.setFont(Font.font("Arial", FontWeight.BOLD, 28));
+        immortalLabel.setFill(Color.GOLD);
+        immortalLabel.setTranslateX(FXGL.getAppWidth() * 0.02);
+        immortalLabel.setTranslateY(FXGL.getAppHeight() * 0.11);
+        FXGL.addUINode(immortalLabel);
+    }
+
+    private void removeImmortalLabel() {
+        if (immortalLabel != null) {
+            FXGL.removeUINode(immortalLabel);
+            immortalLabel = null;
+        }
+    }
+
     private void loseLife() {
+        if (immortalRun) {
+            return;   // misses are still counted by the caller; lives never drop, so there is no game over
+        }
         lives--;
         System.out.println("LIFE LOST | Remaining: " + lives);
         updateLifeDisplay();
@@ -299,16 +403,22 @@ public class RhythmState {
     }
 
     private void checkKeyPress(KeyCode key) {
+        long checkStart = System.nanoTime();
         Iterator<NoteComponent> iterator = noteComponents.iterator();
         while (iterator.hasNext()) {NoteComponent note = iterator.next();double noteCenterY = note.getVisualNote().getY() + NoteComponent.noteHeight / 2;
             boolean hittable = Math.abs(noteCenterY - NoteComponent.targetY) <= NoteComponent.hitTolerance;
             if (hittable && keyboardMapping.matches(key, note.getNote())) {
+                hitCheckNanos += System.nanoTime() - checkStart;
+                hitCheckCalls++;
+                hitCount++;
                 System.out.println("HIT: " + note.getNote());
                 showFeedback("HIT!", Color.LIMEGREEN);
                 FXGL.removeUINode(note.getVisualNote());iterator.remove();
                 return;
             }
         }
+        hitCheckNanos += System.nanoTime() - checkStart;
+        hitCheckCalls++;
     }
 
     public void cleanup() {
@@ -345,6 +455,7 @@ public class RhythmState {
 
         }
         clearLifeDisplay();
+        removeImmortalLabel();
     }
     private void showFeedback(String message, Color color) {
         Text feedback = FXGL.getUIFactoryService().newText(message, 32);

@@ -23,6 +23,8 @@ public class VNState {
         }
         else if (chapterId == 1 && route == 'B') {
             currentChapterLogic = new Chapter1B(sceneManager);
+        } else if (chapterId == ChapterMaestro.CHAPTER_ID && route == ChapterMaestro.ROUTE) {
+            currentChapterLogic = new ChapterMaestro(sceneManager);
         } else {
             GlobalAudioManager.getInstance()
                     .playSoundEffect(SoundEffect.FAILED);//understand: play sfx

@@ -50,6 +50,7 @@ public class MainMenuState {
         // Understand: Create Buttons via FXGL UIFactoryService to keep the lightning hover effects
         Button newGameBtn = FXGL.getUIFactoryService().newButton("New Game");
         Button loadGameBtn = FXGL.getUIFactoryService().newButton("Load Game");
+        Button gauntletBtn = FXGL.getUIFactoryService().newButton("Maestro's Gauntlet");
         Button quitBtn = FXGL.getUIFactoryService().newButton("Quit");
 
         String buttonStyle =
@@ -62,6 +63,7 @@ public class MainMenuState {
 
         newGameBtn.setStyle(buttonStyle);
         loadGameBtn.setStyle(buttonStyle);
+        gauntletBtn.setStyle(buttonStyle);
         quitBtn.setStyle(buttonStyle);
 
         settingsBtn = FXGL.getUIFactoryService().newButton("Settings");
@@ -97,6 +99,14 @@ public class MainMenuState {
             sceneController.switchToLoadMenu();
         });
 
+        // Understand: stress-test chapter: Ms. Evil challenges Kepler to Rush E. Entered directly, like a bonus stage.
+        gauntletBtn.setOnAction(e -> {
+            GlobalAudioManager.getInstance()
+                    .playSoundEffect(SoundEffect.BUTTON_CLICK);//understand: play sfx
+            System.out.println("Starting Maestro's Gauntlet...");
+            sceneController.switchToVisualNovelFull(2, 'M', 0);
+        });
+
         quitBtn.setOnAction(e -> {
             GlobalAudioManager.getInstance()
                     .playSoundEffect(SoundEffect.BUTTON_CLICK);//understand: play sfx
@@ -104,7 +114,7 @@ public class MainMenuState {
             FXGL.getGameController().exit();
         });
 
-        menuBox = new VBox(15, newGameBtn, loadGameBtn, settingsBtn, quitBtn);
+        menuBox = new VBox(15, newGameBtn, loadGameBtn, gauntletBtn, settingsBtn, quitBtn);
         menuBox.setAlignment(Pos.CENTER);
 
         // Understand: Position the VBox horizontally centered, and a little below the vertical center

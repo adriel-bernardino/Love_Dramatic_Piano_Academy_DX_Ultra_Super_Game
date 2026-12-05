@@ -10,6 +10,7 @@ import javafx.scene.shape.Rectangle;
 import javafx.scene.text.Font;
 import javafx.scene.text.FontWeight;
 import javafx.scene.text.Text;
+import ph.edu.dlsu.lbycpob.love_dramatic_piano_academy.rhythm.RhythmState;
 import ph.edu.dlsu.lbycpob.love_dramatic_piano_academy.shared.SoundEffect;
 
 //understand: overlay for adjusting audio volume. reusable from any screen
@@ -45,6 +46,15 @@ public class SettingsPanel {
             GlobalAudioManager.getInstance().saveVolumeSettings();
         });
 
+        //understand: Immortal Mode lets Maestro's Gauntlet be played to the end without losing lives; the button shows ON/OFF
+        Button immortalBtn = FXGL.getUIFactoryService().newButton("");
+        updateImmortalButton(immortalBtn);
+        immortalBtn.setOnAction(e -> {
+            GlobalAudioManager.getInstance().playSoundEffect(SoundEffect.BUTTON_CLICK);
+            RhythmState.setImmortalMode(!RhythmState.isImmortalMode());
+            updateImmortalButton(immortalBtn);
+        });
+
         Button closeBtn = FXGL.getUIFactoryService().newButton("Close");
         closeBtn.setOnAction(e -> {
             GlobalAudioManager.getInstance().playSoundEffect(SoundEffect.BUTTON_CLICK);
@@ -52,12 +62,20 @@ public class SettingsPanel {
             if (onClose != null) onClose.run();
         });
 
-        uiBox = new VBox(15, title, musicLabel, musicSlider, sfxLabel, sfxSlider, closeBtn);
+        uiBox = new VBox(15, title, musicLabel, musicSlider, sfxLabel, sfxSlider, immortalBtn, closeBtn);
         uiBox.setAlignment(Pos.CENTER);
         uiBox.setTranslateX(FXGL.getAppWidth() / 2.0 - 150);
-        uiBox.setTranslateY(FXGL.getAppHeight() / 2.0 - 120);
+        uiBox.setTranslateY(FXGL.getAppHeight() / 2.0 - 150);
 
         FXGL.addUINode(uiBox);
+    }
+
+    //understand: text and colour both show the state: green = ON, grey = OFF
+    private void updateImmortalButton(Button button) {
+        boolean on = RhythmState.isImmortalMode();
+        button.setText("Immortal Mode: " + (on ? "ON" : "OFF"));
+        button.setStyle("-fx-background-color: " + (on ? "#2e9e4f" : "#6b6b6b") + ";"
+                + "-fx-text-fill: white; -fx-font-weight: bold; -fx-background-radius: 5px; -fx-padding: 6px 18px;");
     }
 
     public void hide() {

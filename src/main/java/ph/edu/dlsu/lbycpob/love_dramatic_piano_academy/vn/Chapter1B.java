@@ -241,7 +241,10 @@ public class Chapter1B extends AbstractChapter{
         checkAndSetBackground(line);
 
         //understand: checks whether line contains an audio tag and plays it
-        checkAndPlayAudio(line);
+        //decision: a rhythm_start line's [AUDIO] is the song for RhythmState, which starts it in sync with the beatmap
+        if (!"rhythm_start".equals(extractTag(line, "EVENT_TYPE"))) {
+            checkAndPlayAudio(line);
+        }
 
         //understand: checks line for character sprite tags and updates the sprites
         processSprites(line);

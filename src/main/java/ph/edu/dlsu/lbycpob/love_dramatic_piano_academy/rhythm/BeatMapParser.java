@@ -9,6 +9,11 @@ public class BeatMapParser {
     private final List<NoteData> notes = new ArrayList<>();
     private final Map<String, List<String>> octaveMapping = new HashMap<>();
     private final Map<String, List<String>> arpeggioMapping = new HashMap<>();
+    // Understand: optional "#offset: <seconds>" line in a beatmap shifts every note by that much (positive = later).
+    // A beatmap that matches its audio file exactly (like Rush E) simply leaves it out.
+    private double offsetSeconds = 0.0;
+    private static final java.util.regex.Pattern OFFSET_DIRECTIVE =
+            java.util.regex.Pattern.compile("^#\\s*offset\\s*[:=]\\s*(-?\\d+(?:\\.\\d+)?)\\s*$", java.util.regex.Pattern.CASE_INSENSITIVE);
 
     public BeatMapParser() {
         octaveMapping.put("A", List.of("A3", "A4"));
@@ -119,6 +124,7 @@ public class BeatMapParser {
 
     public void loadBeatMap(String filename) {
         notes.clear();
+        offsetSeconds = 0.0;
         try {
             InputStream ibm = getClass().getResourceAsStream("/assets/Beatmap/" + filename + ".txt");
             if (ibm == null) {
@@ -130,7 +136,14 @@ public class BeatMapParser {
             String line;
             while ((line = reader.readLine()) != null) {
                 String trimmed = line.trim();
-                if (trimmed.isEmpty() || trimmed.startsWith("#")) {
+                if (trimmed.startsWith("#")) {
+                    java.util.regex.Matcher directive = OFFSET_DIRECTIVE.matcher(trimmed);
+                    if (directive.matches()) {
+                        offsetSeconds = Double.parseDouble(directive.group(1));
+                    }
+                    continue;
+                }
+                if (trimmed.isEmpty()) {
                     continue;
                 }
 
@@ -150,10 +163,28 @@ public class BeatMapParser {
                 NoteData noteData = new NoteData(timestamp, extractedNotes, type);
                 notes.add(noteData);
             }
+            applyOffsetAndSort();
         } catch (Exception e) {
             System.err.println("Failed to read script: " + filename);
             e.printStackTrace();
         }
+    }
+
+    // Understand: the engine reads notes strictly in order, so guarantee that even if the file has a stray early line
+    private void applyOffsetAndSort() {
+        if (offsetSeconds != 0.0) {
+            List<NoteData> shifted = new ArrayList<>(notes.size());
+            for (NoteData n : notes) {
+                shifted.add(new NoteData(n.getTimestamp() + offsetSeconds, n.getNotes(), n.getType()));
+            }
+            notes.clear();
+            notes.addAll(shifted);
+        }
+        notes.sort(Comparator.comparingDouble(NoteData::getTimestamp));
+    }
+
+    public double getOffsetSeconds() {
+        return offsetSeconds;
     }
 
     public List<NoteData> getNoteData() {

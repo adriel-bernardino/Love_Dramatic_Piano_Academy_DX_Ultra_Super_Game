@@ -28,14 +28,14 @@ EVENTS:
 [008] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil4.png]
   Kepler: (A stress-test recital?! No turning back now—I have to play!)
 
-[009] [CHECKPOINT] [EVENT_TYPE: rhythm_start] [BG: textures/Rhythmbgs/rhythmSolopng.png] [AUDIO: music/rushE.MP3]
+[009] [CHECKPOINT] [EVENT_TYPE: rhythm_start] [BG: textures/Rhythmbgs/rhythmSolo.png] [AUDIO: music/Sheet Music Boss - RUSH E.mp3]
   Narration: Kepler takes a deep breath, positions his hands across the keys, and braces for an overwhelming torrent of notes.
 
 [010] [CHECKPOINT] [EVENT_TYPE: post_rhythm] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil1.png] [AUDIO: music/mainTheme2.mp3]
   Narration: The final, frantic note echoes through the practice room as Kepler's hands drop exhausted onto his lap.
 
 [011] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil4.png]
-  Ms. Evil: Hmph... Not a single stutter. You actually kept up with the gauntlet.
+  Ms. Evil: Hmph... The gauntlet is over. Let us see how you fared.
 
 [012] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil2.png]
   Ms. Evil: [BENCHMARK_RESULTS]
