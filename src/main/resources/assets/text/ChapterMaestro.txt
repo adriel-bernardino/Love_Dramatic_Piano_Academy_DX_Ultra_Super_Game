@@ -1,0 +1,49 @@
+SCENE: CHAPTER_MAESTRO_GAUNTLET
+
+CHARACTERS:
+  ID 0: [Narration]
+  ID 1: Kepler
+  ID 2: Ms. Evil
+
+EVENTS:
+[001] [BG: blackScreen.png]
+[002] [CHECKPOINT] [BG: textures/VNbgs/playerSoloWide.png] [AUDIO: music/mainTheme1.mp3]
+  Narration: The third-floor practice room falls dead silent as the heavy wooden door creaks open, letting in a cold draft.
+
+[003] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil1.png] [AUDIO: music/mainTheme3.mp3]
+  Narration: Standing in the doorway is a mysterious, severe-looking rival pianist sporting furrowed brows and a sharp, unmistakable handlebar mustache.
+
+[004] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil2.png]
+  Ms. Evil: So, you are the beginner everyone in the academy has been whispering about.
+
+[005] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil2.png]
+  Kepler: (Who is this?! Why is she glaring at me like that?!)
+
+[006] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil3.png]
+  Ms. Evil: Slow ballads and sparse melodies are child's play. True mastery is tested when the sheet music turns black with notes!
+
+[007] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil3.png]
+  Ms. Evil: I challenge you to the Maestro's Gauntlet! Let us see if your fingers—and this engine—can survive a real recital!
+
+[008] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil4.png]
+  Kepler: (A stress-test recital?! No turning back now—I have to play!)
+
+[009] [CHECKPOINT] [EVENT_TYPE: rhythm_start] [BG: textures/Rhythmbgs/rhythmSolopng.png] [AUDIO: music/rushE.MP3]
+  Narration: Kepler takes a deep breath, positions his hands across the keys, and braces for an overwhelming torrent of notes.
+
+[010] [CHECKPOINT] [EVENT_TYPE: post_rhythm] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil1.png] [AUDIO: music/mainTheme2.mp3]
+  Narration: The final, frantic note echoes through the practice room as Kepler's hands drop exhausted onto his lap.
+
+[011] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil4.png]
+  Ms. Evil: Hmph... Not a single stutter. You actually kept up with the gauntlet.
+
+[012] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil2.png]
+  Ms. Evil: [BENCHMARK_RESULTS]
+
+[013] [BG: textures/VNbgs/dialogueBG.png] [SPRITE_1: textures/Sprites/MsEvil/MsEvil3.png]
+  Ms. Evil: Remember these numbers well, Kepler. Until our next recital!
+
+[014] [CHECKPOINT] [EVENT_TYPE: route_end] [BG: textures/VNbgs/playerSoloWide.png]
+  Narration: With a dramatic turn, Ms. Evil vanishes down the hallway, leaving the practice room quiet once more.
+
+[015] [BG: blackScreen.png]
